@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人工智能应用课程学习笔记：创建 DeepSeek API、连接 Codex、使用 GitHub 提交作业并发布公开网页。">
+  <meta name="theme-color" content="#10233f">
+  <title>AI 应用开发学习笔记</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="brand-mark">AI</span>
+      <span>应用开发学习笔记</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">打开导航</span>
+    </button>
+    <nav id="siteNav" class="site-nav" aria-label="页面导航">
+      <a href="#overview">课程概览</a>
+      <a href="#deepseek">DeepSeek API</a>
+      <a href="#codex">连接 Codex</a>
+      <a href="#github">GitHub 作业</a>
+      <a href="#pages">发布网页</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ARTIFICIAL INTELLIGENCE · COURSE NOTES</p>
+          <h1>从模型 API 到<br><em>公开 AI 网页</em></h1>
+          <p class="hero-lead">
+            一节关于“把想法真正做出来”的实践课：创建 DeepSeek API，
+            在 Codex 中生成项目，通过 GitHub 提交作业，再把成果发布为所有人可见的网页。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#overview">开始复习 <span>↓</span></a>
+            <a class="button secondary" href="#checklist">查看作业清单</a>
+          </div>
+          <div class="hero-meta">
+            <span>课程日期</span>
+            <strong>2026.12.07</strong>
+            <span>笔记类型</span>
+            <strong>实践总结</strong>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="从 API 到公开网页的四步学习路径">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="core-card">
+            <span class="core-kicker">THIS WEEK</span>
+            <strong>AI 应用<br>发布闭环</strong>
+            <div class="core-flow">
+              <span>API</span><i>→</i><span>Codex</span><i>→</i><span>GitHub</span>
+            </div>
+          </div>
+          <div class="float-card float-one">
+            <span class="status-dot"></span>
+            <div><small>MODEL ACCESS</small><b>DeepSeek API</b></div>
+          </div>
+          <div class="float-card float-two">
+            <div><small>FINAL OUTPUT</small><b>Public Web</b></div>
+            <span class="arrow-icon">↗</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-index" aria-hidden="true">01 / LEARNING LOG</div>
+    </section>
+
+    <section id="overview" class="section section-light">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">01 · OVERVIEW</p>
+          <h2>一句话理解这节课</h2>
+        </div>
+        <p class="section-intro">
+          学会把“模型能力、AI 编程工具、代码托管和网页发布”串成一条完整流程，
+          而不只是会打开一个聊天窗口。
+        </p>
+      </div>
+
+      <blockquote class="key-idea">
+        <span class="quote-mark">“</span>
+        <p>用 API 打开模型能力，用 Codex 加速做网页，用 GitHub 保存与展示成果。</p>
+        <footer>本节课的核心学习主线</footer>
+      </blockquote>
+
+      <div class="module-grid">
+        <article class="module-card">
+          <span class="module-index">01</span>
+          <div class="module-icon">◇</div>
+          <h3>创建 DeepSeek API</h3>
+          <p>在 DeepSeek 开放平台创建 API Key，让程序能够调用大模型。</p>
+          <div class="tag-row"><span>账号注册</span><span>API Key</span></div>
+        </article>
+        <article class="module-card accent">
+          <span class="module-index">02</span>
+          <div class="module-icon">⌘</div>
+          <h3>连接 Codex</h3>
+          <p>把模型服务和 Codex 编程工作流连接起来，用自然语言驱动开发。</p>
+          <div class="tag-row"><span>配置</span><span>环境变量</span></div>
+        </article>
+        <article class="module-card">
+          <span class="module-index">03</span>
+          <div class="module-icon">⑂</div>
+          <h3>提交 GitHub 作业</h3>
+          <p>注册 GitHub，在老师指定的公开项目中提交上节课作业。</p>
+          <div class="tag-row"><span>Repository</span><span>Commit</span></div>
+        </article>
+        <article class="module-card">
+          <span class="module-index">04</span>
+          <div class="module-icon">↗</div>
+          <h3>发布公开网页</h3>
+          <p>让 Codex 生成网页，上传到 GitHub，并开启公开访问。</p>
+          <div class="tag-row"><span>HTML/CSS</span><span>Pages</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workflow-section">
+      <div class="section-heading compact">
+        <div>
+          <p class="section-number">WORKFLOW</p>
+          <h2>完整发布流程</h2>
+        </div>
+        <p class="section-intro">每一步都为下一步提供“可用输入”，最终形成一个公开成果。</p>
+      </div>
+      <ol class="workflow">
+        <li>
+          <span class="step-no">1</span>
+          <h3>创建密钥</h3>
+          <p>注册 DeepSeek 平台并生成 API Key，妥善保存。</p>
+          <small>OUTPUT · 密钥</small>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <h3>连接工具</h3>
+          <p>使用环境变量和 Codex 配置调用模型能力。</p>
+          <small>OUTPUT · AI 编程环境</small>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <h3>生成网页</h3>
+          <p>描述主题、结构与风格，让 Codex 创建 HTML/CSS。</p>
+          <small>OUTPUT · 网页文件</small>
+        </li>
+        <li>
+          <span class="step-no">4</span>
+          <h3>上传仓库</h3>
+          <p>将作业和网页提交到 GitHub 指定项目。</p>
+          <small>OUTPUT · 云端版本</small>
+        </li>
+        <li>
+          <span class="step-no">5</span>
+          <h3>开启 Pages</h3>
+          <p>配置公开部署分支，获得可分享的访问地址。</p>
+          <small>OUTPUT · 公开网页</small>
+        </li>
+      </ol>
+    </section>
+
+    <section id="deepseek" class="section section-light lesson-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">02 · DEEPSEEK API</p>
+          <h2>创建 DeepSeek API</h2>
+        </div>
+        <p class="section-intro">API Key 相当于程序访问模型服务的一把私人钥匙，只能由自己保管。</p>
+      </div>
+
+      <div class="lesson-layout">
+        <div class="lesson-main">
+          <div class="step-list">
+            <article class="step-item">
+              <span>1</span>
+              <div>
+                <h3>注册并登录开放平台</h3>
+                <p>打开 DeepSeek 开放平台，完成账号注册和登录。API 服务与普通聊天产品不是同一个入口。</p>
+              </div>
+            </article>
+            <article class="step-item">
+              <span>2</span>
+              <div>
+                <h3>创建新的 API Key</h3>
+                <p>进入“API Keys”页面，点击创建，并给密钥起一个容易识别的名称，例如 “codex-course”。</p>
+              </div>
+            </article>
+            <article class="step-item">
+              <span>3</span>
+              <div>
+                <h3>复制并立即保存</h3>
+                <p>密钥通常只在创建时完整显示。不要截图发群、写进网页或提交到 GitHub。</p>
+              </div>
+            </article>
+            <article class="step-item">
+              <span>4</span>
+              <div>
+                <h3>检查账户状态</h3>
+                <p>确认账户可用、余额或调用额度满足课程要求，再进入下一步配置。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="security-panel">
+          <p class="panel-label">SECURITY FIRST</p>
+          <h3>密钥安全四条原则</h3>
+          <ul>
+            <li><span>01</span> 不写进 HTML、JavaScript 或笔记正文</li>
+            <li><span>02</span> 优先使用环境变量，而不是明文配置</li>
+            <li><span>03</span> 不截图分享，不粘贴到聊天群</li>
+            <li><span>04</span> 怀疑泄露时立即删除并重新创建</li>
+          </ul>
+          <div class="security-note">
+            <strong>记住：</strong>
+            API Key ≠ GitHub 密码。平台出现异常扣费时，应首先检查密钥是否泄露。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="codex" class="section dark-section">
+      <div class="section-heading light">
+        <div>
+          <p class="section-number">03 · CODEX CONNECTION</p>
+          <h2>把 API 接入 Codex</h2>
+        </div>
+        <p class="section-intro">
+          核心思路是告诉 Codex：使用哪个模型、请求发往哪里，以及从哪个环境变量读取密钥。
+        </p>
+      </div>
+
+      <div class="callout important">
+        <span class="callout-icon">!</span>
+        <div>
+          <strong>先区分两件事</strong>
+          <p>API Key 用于调用模型服务；Codex 账号登录用于授权 Codex 产品本身。二者不能互相替代。</p>
+        </div>
+      </div>
+
+      <div class="config-grid">
+        <div class="config-panel">
+          <div class="code-header">
+            <span>PowerShell · 设置用户环境变量</span>
+            <button class="copy-button" type="button" data-copy="env-command">复制</button>
+          </div>
+          <pre id="env-command"><code>$env:DEEPSEEK_API_KEY = "你的密钥"
+
+# 写入当前用户环境变量，之后重新打开终端
+[Environment]::SetEnvironmentVariable(
+  "DEEPSEEK_API_KEY",
+  "你的密钥",
+  "User"
+)</code></pre>
+          <p class="code-note">示例中的密钥必须替换为你自己的值，且不能被上传。</p>
+        </div>
+
+        <div class="config-panel">
+          <div class="code-header">
+            <span>~/.codex/config.toml · 自定义模型供应商</span>
+            <button class="copy-button" type="button" data-copy="config-command">复制</button>
+          </div>
+          <pre id="config-command"><code>model = "deepseek-chat"
+model_provider = "deepseek"
+
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com/v1"
+env_key = "DEEPSEEK_API_KEY"
+wire_api = "chat"</code></pre>
+          <p class="code-note">配置名称、可用模型和参数以课程环境及 DeepSeek 当前文档为准。</p>
+        </div>
+      </div>
+
+      <div class="concept-cards">
+        <article>
+          <span>A</span>
+          <h3>base_url</h3>
+          <p>请求发送到哪里。DeepSeek 提供兼容 OpenAI SDK 的接口地址。</p>
+        </article>
+        <article>
+          <span>B</span>
+          <h3>env_key</h3>
+          <p>Codex 从这里知道应读取哪个环境变量，而不是把密钥写进配置。</p>
+        </article>
+        <article>
+          <span>C</span>
+          <h3>model</h3>
+          <p>选择实际调用的模型。模型名称需要与平台提供的能力保持一致。</p>
+        </article>
+      </div>
+
+      <div class="tip-strip">
+        <strong>课堂操作完成后要验证：</strong>
+        <span>终端能识别环境变量</span><i>→</i>
+        <span>Codex 能启动</span><i>→</i>
+        <span>模型能返回一次正常结果</span>
+      </div>
+    </section>
+
+    <section id="github" class="section section-light">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">04 · GITHUB</p>
+          <h2>注册与提交上节课作业</h2>
+        </div>
+        <p class="section-intro">GitHub 既保存代码版本，也是老师检查作业和公开展示网页的平台。</p>
+      </div>
+
+      <div class="github-grid">
+        <article class="github-card primary-card">
+          <span class="card-label">STEP 01</span>
+          <div class="github-icon">◎</div>
+          <h3>注册 GitHub 账号</h3>
+          <p>使用常用邮箱注册，完成邮箱验证，并设置安全的密码与双重验证。</p>
+          <ul>
+            <li>用户名尽量简洁、专业</li>
+            <li>头像与个人资料可帮助识别</li>
+            <li>建议开启 2FA</li>
+          </ul>
+        </article>
+        <article class="github-card">
+          <span class="card-label">STEP 02</span>
+          <div class="github-icon">⌁</div>
+          <h3>打开老师指定的项目</h3>
+          <p>接受邀请或获得写权限，确认自己要提交到的仓库、分支和文件夹。</p>
+          <ul>
+            <li>先读 README 和作业说明</li>
+            <li>确认文件名与提交位置</li>
+            <li>不要覆盖其他同学内容</li>
+          </ul>
+        </article>
+        <article class="github-card">
+          <span class="card-label">STEP 03</span>
+          <div class="github-icon">＋</div>
+          <h3>上传上节课作业</h3>
+          <p>按老师要求通过网页上传、Git 提交或 Pull Request 提交作业文件。</p>
+          <ul>
+            <li>检查文件是否齐全</li>
+            <li>写清楚提交说明</li>
+            <li>打开仓库确认上传成功</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="repo-pattern">
+        <div>
+          <p class="section-number">RECOMMENDED STRUCTURE</p>
+          <h3>推荐项目结构</h3>
+        </div>
+        <pre><code>repository/
+├── index.html      ← 网页入口
+├── style.css       ← 页面样式
+├── script.js       ← 页面交互
+├── README.md       ← 项目说明
+└── assignments/    ← 作业文件</code></pre>
+      </div>
+
+      <div class="visibility-compare">
+        <div>
+          <span class="visibility-icon public">◉</span>
+          <h3>Public 公开</h3>
+          <p>所有人都能查看。适合本次课程展示、学习记录和公开作业。</p>
+        </div>
+        <div>
+          <span class="visibility-icon private">⊘</span>
+          <h3>Private 私有</h3>
+          <p>只有本人和被邀请者能查看。不要误把需要公开展示的项目设为私有。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prompt-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">05 · AI CODING</p>
+          <h2>用 Codex 生成需要的网页</h2>
+        </div>
+        <p class="section-intro">好的提示词不是一句“帮我做个网页”，而是明确主题、对象、结构、风格和验收标准。</p>
+      </div>
+
+      <div class="prompt-lab">
+        <div class="prompt-sidebar">
+          <span class="lab-number">PROMPT<br>LAB</span>
+          <h3>四要素提示法</h3>
+          <ol>
+            <li><b>目标</b><span>网页要解决什么问题</span></li>
+            <li><b>内容</b><span>必须包含哪些信息</span></li>
+            <li><b>风格</b><span>面向谁，呈现什么感觉</span></li>
+            <li><b>标准</b><span>如何判断完成与合格</span></li>
+          </ol>
+        </div>
+        <div class="prompt-demo">
+          <div class="prompt-demo-head">
+            <span>可直接修改的提示词模板</span>
+            <button class="copy-button dark" type="button" data-copy="prompt-template">复制模板</button>
+          </div>
+          <pre id="prompt-template"><code>请为一个“人工智能应用课程”制作单页学习笔记网页。
+
+目标受众：第一次接触 API、Codex 和 GitHub 的大学生。
+页面内容：DeepSeek API、连接 Codex、GitHub 提交作业、
+          用 AI 生成网页、GitHub Pages 公开发布。
+呈现风格：专业、清晰、有科技感，适合公开分享。
+技术要求：HTML + CSS + 少量 JavaScript；手机端可用；
+          不依赖外部图片；代码示例支持复制。
+完成后请检查：导航、响应式布局、键盘操作和复制按钮。</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="pages" class="section section-light">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">06 · PUBLISH</p>
+          <h2>把网页发布到 GitHub Pages</h2>
+        </div>
+        <p class="section-intro">当仓库公开且 Pages 部署完成后，任何人都能通过网址查看你的作品。</p>
+      </div>
+
+      <div class="publish-steps">
+        <article>
+          <span class="publish-number">01</span>
+          <h3>确认仓库为 Public</h3>
+          <p>进入仓库 <code>Settings → General</code>，在 Danger Zone 查看可见性，课程要求公开时选择 Public。</p>
+        </article>
+        <article>
+          <span class="publish-number">02</span>
+          <h3>进入 Pages 设置</h3>
+          <p>打开 <code>Settings → Pages</code>，在 Build and deployment 中选择从分支部署。</p>
+        </article>
+        <article>
+          <span class="publish-number">03</span>
+          <h3>选择 main 与根目录</h3>
+          <p>选择 <code>main</code> 分支和 <code>/(root)</code>。确保入口文件名称是 <code>index.html</code>。</p>
+        </article>
+        <article>
+          <span class="publish-number">04</span>
+          <h3>等待并访问网址</h3>
+          <p>保存后等待部署完成，用生成的 <code>用户名.github.io/仓库名/</code> 地址检查页面。</p>
+        </article>
+      </div>
+
+      <div class="url-card">
+        <div>
+          <span class="url-label">PUBLIC URL FORMAT</span>
+          <code>https://你的用户名.github.io/仓库名/</code>
+        </div>
+        <span class="globe">◎</span>
+      </div>
+
+      <div class="warning-card">
+        <strong>常见问题</strong>
+        <p>如果页面显示 404：先确认文件名是否为 <code>index.html</code>、Pages 是否已启用、部署是否成功，以及浏览器缓存是否需要刷新。</p>
+      </div>
+    </section>
+
+    <section id="checklist" class="section checklist-section">
+      <div class="checklist-header">
+        <div>
+          <p class="section-number">FINAL CHECK</p>
+          <h2>提交前检查清单</h2>
+        </div>
+        <div class="check-progress">
+          <span id="checkCount">0 / 10</span>
+          <small>已完成</small>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <label><input type="checkbox"><span>已创建 DeepSeek API Key</span></label>
+        <label><input type="checkbox"><span>密钥只保存在安全位置</span></label>
+        <label><input type="checkbox"><span>已通过环境变量配置密钥</span></label>
+        <label><input type="checkbox"><span>Codex 能正常调用模型</span></label>
+        <label><input type="checkbox"><span>已注册并验证 GitHub 账号</span></label>
+        <label><input type="checkbox"><span>上节课作业已提交到指定项目</span></label>
+        <label><input type="checkbox"><span>网页包含首页、样式和必要资源</span></label>
+        <label><input type="checkbox"><span>仓库与网页访问权限为公开</span></label>
+        <label><input type="checkbox"><span>GitHub Pages 已成功部署</span></label>
+        <label><input type="checkbox"><span>已亲自打开公开网址验证</span></label>
+      </div>
+
+      <div class="final-note">
+        <span>TAKEAWAY</span>
+        <p>这节课真正学到的，不只是三个工具，而是一条可复用的创造流程：<strong>获得能力 → 借助 AI 实现 → 版本管理 → 公开发布。</strong></p>
+      </div>
+    </section>
+
+    <section class="section reference-section">
+      <div>
+        <p class="section-number">REFERENCES</p>
+        <h2>继续学习</h2>
+      </div>
+      <div class="reference-links">
+        <a href="https://platform.deepseek.com/" target="_blank" rel="noreferrer">
+          <span>DeepSeek Open Platform</span><b>创建 API Key ↗</b>
+        </a>
+        <a href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">
+          <span>OpenAI Codex Docs</span><b>了解 Codex ↗</b>
+        </a>
+        <a href="https://docs.github.com/zh/pages" target="_blank" rel="noreferrer">
+          <span>GitHub Pages Docs</span><b>发布静态网页 ↗</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <span class="brand-mark">AI</span>
+      <p>人工智能应用课程 · 学习笔记<br><small>整理于 2026 年 12 月 7 日</small></p>
+    </div>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
